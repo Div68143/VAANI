@@ -1,0 +1,7 @@
+VAANI demo voice prompts generated with Piper using PravalX's Priyamvada (hi_IN) and Padmavathi (te_IN) models.
+Hindi training data AI4Bharat IndicNLP Corpus, CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://huggingface.co/rhasspy/piper-voices/tree/main/hi/hi_IN/priyamvada/medium
+Telugu training data AI4Bharat IndicVoices-R, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://huggingface.co/rhasspy/piper-voices/tree/main/te/te_IN/padmavathi/medium
+For the noncommercial hackathon demonstration. Review licensing before wider deployment.
+English prompts generated with Piper using the Lessac medium model. https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/lessac/medium

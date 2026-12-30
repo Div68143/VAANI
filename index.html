@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="./public/civic/">
+<link rel="icon" href="../favicon.svg">
+<title>Vaani V2 • Resident • Vizag</title>
+<meta name="theme-color" content="#314cdb">
+<meta name="apple-mobile-web-app-title" content="Vaani">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="portal.css?v=agent7">
+<body class="resident">
+<div id="entry">
+<div class="frame">
+<div class="scene">
+<strong>
+<span class="waveMark">
+<b>
+</b>
+<b>
+</b>
+<b>
+</b>
+<b>
+</b>
+<b>
+</b>
+</span>Vaani V2</strong>
+<div class="caption">VISAKHAPATNAM &nbsp; / &nbsp; TEAM MARS</div>
+</div>
+ <main class="access">
+<small>RESIDENT PORTAL &nbsp; / &nbsp; DEMO</small>
+ <h1 id="stepTitle">Aadhaar verification</h1>
+ <p id="stepHelp">Use a made-up number to try Vaani. Never enter a real Aadhaar number or OTP.</p>
+ <div id="sign">
+ <div class="stepMeter">
+<i>
+</i>
+<i>
+</i>
+</div>
+ <label for="testDigits" id="stepLabel">Demo Aadhaar number</label>
+ <input id="testDigits" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0000 0000 0000" maxlength="14" aria-describedby="stepHelp feedback">
+ <div id="feedback" role="status">
+</div>
+ <button id="nextStep" class="enter">Continue to demo OTP</button>
+ <button id="previous" hidden>Change demo number</button>
+ <p class="fine">Simulation only. No SMS is sent. Test digits stay in this tab and are discarded after each step.</p>
+</div>
+ <div class="cross">Try the workflow <a href="../../municipal.html">Municipal demo</a>
+</div>
+</main>
+</div>
+</div>
+<div id="app" hidden>
+<header>
+<div class="wrap bar">
+<strong>
+<span class="waveMark">
+<b>
+</b>
+<b>
+</b>
+<b>
+</b>
+<b>
+</b>
+<b>
+</b>
+</span>Vaani V2</strong>
+<span id="barStatus">Connecting…</span>
+<div class="row" id="account">
+<span id="name">
+</span>
+<button id="settings">Settings</button>
+<a class="signout" target="_top" href="../../index.html" data-exit>Sign out</a>
+</div>
+</div>
+</header>
+<main class="wrap">
+<div id="banner" role="status" hidden>
+</div>
+<section>
+<div class="title">
+<div>
+<small>VISAKHAPATNAM &nbsp; / &nbsp; MUNICIPAL SERVICES</small>
+<h1>Resident desk</h1>
+<p class="demoHint">Demo only · Tickets stay in this browser. Use fictional details.</p>
+</div>
+<div class="row">
+<select aria-label="Speech language" id="lang">
+<option value="auto" selected>Auto · Follow my language</option>
+<option value="te-IN">తెలుగు + Tenglish</option>
+<option value="en-IN">English (India)</option>
+<option value="hi-IN">हिन्दी (Hindi)</option>
+<option value="hi-mix">Hinglish (Hindi + English)</option>
+</select>
+<select aria-label="Voice style" id="tone">
+<option value="soft">Soft voice</option>
+<option value="device">Device voice</option>
+</select>
+<button id="sound">Audio on</button>
+</div>
+</div>
+<div class="row modes">
+<button id="chatMode" class="primary">Voice assistant</button>
+<button id="fileMode">File manually</button>
+<button id="trackMode">My complaints</button>
+</div>
+<dialog id="preferences">
+<div class="row">
+<h2>Settings</h2>
+<button id="dismiss">Close</button>
+</div>
+<p id="who">
+</p>
+<p id="idState">
+</p>
+<button id="myStatus">Check complaint status</button>
+<a target="_top" href="../../index.html" data-exit>Sign out</a>
+</dialog>
+<div class="tools">
+<div class="row">
+<select aria-label="Transcription engine" id="engine">
+<option value="device" selected>On-device Whisper</option>
+<option value="browser">Fast · Browser speech</option>
+</select>
+<button id="check">Test mic &amp; audio</button>
+<button id="finish" hidden class="primary">Finish speaking</button>
+<meter id="level" min="0" max="1" value="0" aria-label="Live input level">
+</meter>
+<button id="model" title="Load the speech model before speaking">Load Whisper · 65 MB</button>
+</div>
+<span id="replyLanguage">Replies · English</span>
+<div id="voiceNote" role="status">Preparing voice controls…</div>
+</div>
+<div class="jump">
+<button data-jump=".desk">Chat</button>
+<button data-jump="#mapPanel">Map</button>
+<button data-jump=".trackhead">My complaints</button>
+</div>
+<div class="grid" id="residentGrid">
+<article id="manual" hidden>
+<small>VISAKHAPATNAM</small>
+<h2>File a complaint</h2>
+<label>Issue<select id="category">
+</select>
+</label>
+<label>Area or landmark<input id="area" placeholder="Search for RK Beach, MVP Colony…" maxlength="100" autocomplete="off">
+</label>
+<div id="areas">
+</div>
+<p id="selectedSpot">Choose a result or drop a pin on the map.</p>
+<label>What happened?<textarea id="description" maxlength="300" rows="4" placeholder="Describe the issue and add a nearby landmark.">
+</textarea>
+</label>
+<label class="permission">
+<input id="blocked" type="checkbox">Access is blocked or the road is flooded</label>
+<p>Use fictional reports only. Leave out ID numbers and personal information.</p>
+<button id="submitManual" class="primary">Submit complaint</button>
+<p id="manualStatus" role="status">
+</p>
+</article>
+<div class="assistant">
+<article class="hero">
+<div class="sky">
+<h2 id="greet">నమస్కారం!</h2>
+<p id="intro">I’m Vaani. What’s happening near you?</p>
+<div id="wave">
+</div>
+<button id="mic" aria-label="Start or stop microphone">
+<svg width="37" height="37" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round">
+<rect x="11" y="3" width="10" height="17" rx="5"/>
+<path d="M6 14v1a10 10 0 0 0 20 0v-1M16 25v5m-5 0h10"/>
+</svg>
+</button>
+<b id="hint">Start conversation</b>
+<svg class="coast" viewBox="0 0 600 174" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="466" cy="76" r="39" fill="#ffbb73"/>
+<path fill="#a2c8fa" d="M0 14Q45 7 98 60T205 85L276 121H0M323 125L418 78L449 84Q517 25 600 34V125"/>
+<path fill="#6e9bed" d="M0 31Q49 33 95 75L122 73L208 118H0M389 119Q430 94 487 94Q565 50 600 56V124"/>
+<path fill="#516eda" d="M0 65h22V48h15v30h9V58h12v32h13V78h21v23h12v-8h14v17h16v-7h8v11h31v8H0M460 120l45-20 33-5 42-29 20-2v57"/>
+<path fill="#85c7fa" d="M0 118H600V174H0z"/>
+<path fill="#529cf1" d="M0 122Q290 137 449 124L600 120V174H0"/>
+<path stroke="#daedff" stroke-linecap="round" d="M132 131h78m25 5h49m23-11h103m-61 19h69m-265 5h65m259-17h49m-267 22h80"/>
+<path fill="#fff" d="M514 105l7-61h11l7 61"/>
+<path fill="#ff7252" d="M517 80h19l2 13h-22m4-37h13l2 12h-17M513 34l13-10 14 10Z"/>
+<path fill="#203b91" d="M515 42h23v5h-23zm4-8h3v8h-3zm12 0h3v8h-3zm-5-15h2v9h-2zM419 124l53-12 40-14 40 1 48-17v45zM0 98l68 14 67 29L0 160z"/>
+<path fill="#142c79" d="M0 136l43-10 43 13 43 5 62 30H0m600-58-36 9-45 3-80 36h161M253 139h48l-9 6h-30z"/>
+<path fill="white" d="M274 106v30h-20zm3 7v23h16z"/>
+<path fill="none" stroke="#233d85" stroke-width="2" d="M104 34q7-2 10 4 2-7 10-8m7 20q5-2 8 3 2-5 8-6m270-18q7-2 10 4 3-6 9-6"/>
+</svg>
+</div>
+<details class="examples" open>
+<summary>Try a sample report</summary>
+<button>ఆర్ కే బీచ్ దగ్గర డ్రైనేజ్ పొంగుతోంది</button>
+<button>RK Beach lo drainage overflow, road blocked</button>
+<button>MVP Colony lo street light pani cheyatledu</button>
+</details>
+</article>
+<article class="desk">
+<div class="head">
+<h3>Conversation</h3>
+<button id="fresh">＋ New report</button>
+</div>
+<div id="history" aria-live="polite">
+</div>
+<div id="partial">
+</div>
+<div id="actions">
+</div>
+<form>
+<input id="message" maxlength="300" aria-label="Message" placeholder="Type your report…" autocomplete="off">
+<button title="Send" aria-label="Send">↑</button>
+</form>
+</article>
+</div>
+<div id="residentRight">
+<article id="mapPanel">
+<div class="mapTitle">
+<h3 id="mapTitle">Complaint location</h3>
+<button id="overview">City view</button>
+</div>
+<div id="lookup">
+<div class="row">
+<input id="lookupText" maxlength="100" placeholder="Find a street, area or landmark…" autocomplete="off" aria-label="Find a location">
+<button id="gps">Use GPS</button>
+</div>
+<div id="results">
+</div>
+</div>
+<div id="map" aria-label="Visakhapatnam map">
+</div>
+<div id="locationHint" role="status">Say a place, search above or tap the map to drop a pin.</div>
+</article>
+<div class="head trackhead">
+<h3>My complaints</h3>
+<span id="myCount">
+</span>
+</div>
+<div id="mine">
+</div>
+</div>
+</div>
+<p class="note" id="notice">
+</p>
+</section>
+<footer>VAANI &nbsp; / &nbsp; TEAM MARS <span>Prototype · No city services dispatched</span>
+</footer>
+</main>
+</div>
+<script src="demo.js">
+</script>
+<script src="pages.js">
+</script>
+<script src="portal.js?v=pages1">
+</script>
+</body>
+</html>

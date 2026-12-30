@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310">
+<defs><linearGradient id="sky"><stop stop-color="#101b48"/><stop offset="1" stop-color="#243dad"/></linearGradient><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" stroke="#abc7ff" opacity=".12" fill="none"/></pattern></defs>
+<rect width="1200" height="310" rx="25" fill="url(#sky)"/><rect x="590" width="610" height="310" rx="25" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif"><text x="60" y="67" font-weight="bold" letter-spacing="4" font-size="17" fill="#8cf4de">TEAM MARS   /   VISAKHAPATNAM</text><text x="54" y="186" font-size="112" font-weight="bold" letter-spacing="5" fill="#fff">VAANI</text><text x="61" y="247" font-size="26" fill="#d7e6ff">Speak up for your neighbourhood.</text></g>
+<g fill="none"><g stroke="#8af3db" stroke-linecap="round" stroke-width="12"><path d="M630 152v8m29-37v65m29-95v125m29-148v173m29-131v87m29-58v28m29-72v118m29-89v60m29-38v16"/></g>
+<circle cx="1028" cy="155" r="125" stroke="#a2edff" opacity=".24"/><circle cx="1028" cy="155" r="99" stroke="#a2edff" opacity=".4"/><path d="M1028 238Q961 169 961 132A67 67 0 1 1 1095 132Q1095 169 1028 238" fill="#95f6dc"/><circle cx="1028" cy="132" r="26" fill="#233c9e"/></g></svg>
